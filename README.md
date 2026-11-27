@@ -64,6 +64,9 @@ Ich habe eine Funktion zum Löschen einzelner Einträge und eine Durchschnittsbe
 - [x] Ich teste die neuen Sachen mit verschiedenen Testfällen (z. B. eine Nummer, die es nicht gibt, oder den Durchschnitt bei einer leeren Liste) und behebe kleine Fehler.
 
 ## 20.11.26
+
+Heute habe ich die Budget-Grenze dynamisch gemacht, die Zählung von Einnahmen und Ausgaben eingebaut, den Filter auf einen eigenen Mindestbetrag erweitert, die Suche nach der grössten einzelnen Ausgabe.
+
 - [x] Ich zähle, wie viele Einnahmen und wie viele Ausgaben in der Liste sind, und zeige beide Anzahlen an.
   
 - [x] Ich ändere den Filter so, dass der Benutzer den Mindestbetrag selbst eingibt und er nicht mehr fest auf 10 CHF steht. Ich prüfe auch, ob die Eingabe eine gültige Zahl ist.
@@ -74,12 +77,22 @@ Ich habe eine Funktion zum Löschen einzelner Einträge und eine Durchschnittsbe
 
 ## 27.11.26 
 
-Heute habe ich die Budget-Grenze dynamisch gemacht, die Zählung von Einnahmen und Ausgaben eingebaut, den Filter auf einen eigenen Mindestbetrag erweitert, die Suche nach der grössten einzelnen Ausgabe.
+Ich habe den Durchschnitt in Option 8 getrennt für Einnahmen und Ausgaben ergänzt, 0 als Betrag gesperrt, bei der Textsuche Trefferzahl und Zwischensumme eingebaut und Grenzfälle wie exaktes Budget, negative Mindestbeträge und gleich grosse Ausgaben getestet sowie kleine Fehler behoben.
 
 - [x] Ich zeige den Durchschnitt nicht nur für alle Einträge, sondern zusätzlich getrennt für Einnahmen und Ausgaben an.
 
-- [ ] Ich prüfe beim Hinzufügen von Einträgen, ob der Betrag nicht 0 ist (da 0 weder Einnahme noch Ausgabe ist), und gebe eine passende Meldung aus.
+- [x] Ich prüfe beim Hinzufügen von Einträgen, ob der Betrag nicht 0 ist (da 0 weder Einnahme noch Ausgabe ist), und gebe eine passende Meldung aus.
 
-- [ ] Ich zeige bei der Suche nach Text (Option 5) zusätzlich an, wie viele Treffer gefunden wurden, und berechne deren Zwischensumme.
+- [x] Ich zeige bei der Suche nach Text (Option 5) zusätzlich an, wie viele Treffer gefunden wurden, und berechne deren Zwischensumme.
       
-- [ ] Ich teste alle Funktionen mit verschiedenen Grenzfällen (z. B. Budget-Grenze exakt erreicht, negative Beträge beim Mindestbetrag, mehrere gleich grosse Ausgaben) und behebe kleine Fehler. 
+- [x] Ich teste alle Funktionen mit verschiedenen Grenzfällen (z. B. Budget-Grenze exakt erreicht, negative Beträge beim Mindestbetrag, mehrere gleich grosse Ausgaben) und behebe kleine Fehler. 
+
+## 4.12.26
+
+-[ ] Grenzfälle testen: Ich teste fiese Eingaben, 0, Komma/Punkt sowie leere und volle Listen.
+
+-[ ] Code aufräumen: Ich glätte Ausgaben und schreibe kurze Kommentare für unklare Stellen.
+
+-[ ] Mini-Feature einbauen: Ich ergänze z. B. Sortieren oder die Budget-Auslastung in Prozent.
+
+-[ ] Menü & Ausgabe verbessern: Ich mache die Benutzerführung im Terminal noch übersichtlicher und fehlerresistenter.
