@@ -284,3 +284,60 @@ while (läuft)
             Console.WriteLine($"Durchschnitt (alle Einträge): {Math.Round(durchschnittAlle, 2)} CHF");
 
             if (anzahlEinnahmen > 0)
+            {
+                decimal durchschnittEinnahmen = summeEinnahmen / anzahlEinnahmen;
+                Console.WriteLine($"Durchschnitt Einnahmen ({anzahlEinnahmen}): {Math.Round(durchschnittEinnahmen, 2)} CHF");
+            }
+            else
+            {
+                Console.WriteLine("Durchschnitt Einnahmen: Keine Einnahmen vorhanden.");
+            }
+
+            if (anzahlAusgaben > 0)
+            {
+                decimal durchschnittAusgaben = summeAusgaben / anzahlAusgaben;
+                Console.WriteLine($"Durchschnitt Ausgaben ({anzahlAusgaben}): {Math.Round(durchschnittAusgaben, 2)} CHF");
+            }
+            else
+            {
+                Console.WriteLine("Durchschnitt Ausgaben: Keine Ausgaben vorhanden.");
+            }
+
+            Console.WriteLine();
+        }
+    }
+    else if (wahl == "9")
+    {
+        läuft = false;
+    }
+    else if (wahl == "10")
+    {
+        int indexGroessteAusgabe = -1;
+
+        for (int i = 0; i < anzahl; i++)
+        {
+            // Ausgaben sind negativ (< 0). Je kleiner der negative Wert, desto grösser die Ausgabe.
+            if (beträge[i] < 0)
+            {
+                if (indexGroessteAusgabe == -1 || beträge[i] < beträge[indexGroessteAusgabe])
+                {
+                    indexGroessteAusgabe = i;
+                }
+            }
+        }
+
+        if (indexGroessteAusgabe == -1)
+        {
+            Console.WriteLine("\nEs gibt keine Ausgaben in der Liste.\n");
+        }
+        else
+        {
+            decimal ausgabeBetrag = beträge[indexGroessteAusgabe] * -1;
+            Console.WriteLine($"\nGrösste einzelne Ausgabe: {ausgabeBetrag} CHF ({beschreibungen[indexGroessteAusgabe]})\n");
+        }
+    }
+    else
+    {
+        Console.WriteLine("Ungültige Auswahl, bitte versuche es noch einmal.\n");
+    }
+}
