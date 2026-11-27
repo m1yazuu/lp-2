@@ -1,0 +1,369 @@
+using System;
+
+string[] beschreibungen = new string[5];
+decimal[] beträge = new decimal[5];
+int anzahl = 0;
+
+decimal budgetGrenze = 0;
+bool grenzeOk = false;
+
+while (grenzeOk == false)
+{
+    Console.Write("Gib deine Budget-Grenze in CHF ein: ");
+    string eingabeGrenze = Console.ReadLine();
+    decimal zahlGrenze;
+    bool istZahl = decimal.TryParse(eingabeGrenze, out zahlGrenze);
+
+    if (istZahl == true && zahlGrenze >= 0)
+    {
+        budgetGrenze = zahlGrenze;
+        grenzeOk = true;
+        Console.WriteLine("Budget-Grenze gespeichert: " + budgetGrenze + " CHF\n");
+    }
+    else
+    {
+        Console.WriteLine("Bitte gib eine gültige Zahl (0 oder grösser) ein.\n");
+    }
+}
+
+bool läuft = true;
+
+while (läuft == true)
+{
+    Console.WriteLine("1. Eintrag hinzufügen");
+    Console.WriteLine("2. Einträge anzeigen & Summe");
+    Console.WriteLine("3. Liste zurücksetzen (Löschen)");
+    Console.WriteLine("4. Beträge ab eigenem Mindestbetrag anzeigen (Filter)");
+    Console.WriteLine("5. Nach Text suchen");
+    Console.WriteLine("6. Höchsten und niedrigsten Betrag anzeigen");
+    Console.WriteLine("7. Einzelnen Eintrag löschen");
+    Console.WriteLine("8. Durchschnitt anzeigen");
+    Console.WriteLine("9. Beenden");
+    Console.WriteLine("10. Grösste einzelne Ausgabe anzeigen");
+    Console.Write("Wähle eine Option: ");
+    string wahl = Console.ReadLine();
+
+    if (wahl == "1")
+    {
+        if (anzahl < 5)
+        {
+            Console.Write("Beschreibung: ");
+            string beschreibung = Console.ReadLine();
+
+            if (beschreibung == null || beschreibung == "")
+            {
+                Console.WriteLine("Fehler: Beschreibung darf nicht leer sein!\n");
+            }
+            else
+            {
+                Console.Write("Betrag (Minus = Ausgabe, Plus = Einnahme): ");
+                string eingabe = Console.ReadLine();
+                decimal betrag;
+                bool istZahl = decimal.TryParse(eingabe, out betrag);
+
+                if (istZahl == false)
+                {
+                    Console.WriteLine("Fehler: Das ist keine gültige Zahl!\n");
+                }
+                else if (betrag == 0)
+                {
+                    Console.WriteLine("0 ist weder Einnahme noch Ausgabe, bitte einen anderen Betrag eingeben!\n");
+                }
+                else
+                {
+                    beschreibungen[anzahl] = beschreibung;
+                    beträge[anzahl] = betrag;
+                    anzahl = anzahl + 1;
+                    Console.WriteLine("Eintrag gespeichert!\n");
+                }
+            }
+        }
+        else
+        {
+            Console.WriteLine("Die Liste ist schon voll (max. 5 Einträge).\n");
+        }
+    }
+    else if (wahl == "2")
+    {
+        Console.WriteLine("\n--- Deine Liste ---");
+        decimal gesamtsumme = 0;
+        decimal summeEinnahmen = 0;
+        decimal summeAusgaben = 0;
+        int anzahlEinnahmen = 0;
+        int anzahlAusgaben = 0;
+
+        for (int i = 0; i < anzahl; i++)
+        {
+            string art = "";
+            if (beträge[i] < 0)
+            {
+                art = "Ausgabe";
+                summeAusgaben = summeAusgaben + (beträge[i] * -1);
+                anzahlAusgaben = anzahlAusgaben + 1;
+            }
+            else
+            {
+                art = "Einnahme";
+                summeEinnahmen = summeEinnahmen + beträge[i];
+                anzahlEinnahmen = anzahlEinnahmen + 1;
+            }
+
+            Console.WriteLine((i + 1) + ". [" + art + "] " + beschreibungen[i] + " : " + beträge[i] + " CHF");
+            gesamtsumme = gesamtsumme + beträge[i];
+        }
+
+        Console.WriteLine("\nEinnahmen: " + summeEinnahmen + " CHF (Anzahl: " + anzahlEinnahmen + ")");
+        Console.WriteLine("Ausgaben: " + summeAusgaben + " CHF (Anzahl: " + anzahlAusgaben + ")");
+        Console.WriteLine("Gesamtsumme: " + gesamtsumme + " CHF");
+
+        if (summeAusgaben > budgetGrenze)
+        {
+            Console.WriteLine("Achtung: Du hast mehr ausgegeben als dein Budget (" + budgetGrenze + " CHF)!");
+        }
+        else if (summeAusgaben == budgetGrenze)
+        {
+            Console.WriteLine("Du hast dein Budget von " + budgetGrenze + " CHF genau erreicht.");
+        }
+        Console.WriteLine();
+    }
+    else if (wahl == "3")
+    {
+        anzahl = 0;
+        Console.WriteLine("Alle Einträge wurden gelöscht.\n");
+    }
+    else if (wahl == "4")
+    {
+        Console.Write("Gib den Mindestbetrag ein: ");
+        string eingabe = Console.ReadLine();
+        decimal mindestBetrag;
+        bool istZahl = decimal.TryParse(eingabe, out mindestBetrag);
+
+        if (istZahl == true)
+        {
+            Console.WriteLine("\n--- Einträge über " + mindestBetrag + " CHF ---");
+            bool gefunden = false;
+
+            for (int i = 0; i < anzahl; i++)
+            {
+                if (beträge[i] > mindestBetrag)
+                {
+                    Console.WriteLine((i + 1) + ". " + beschreibungen[i] + " : " + beträge[i] + " CHF");
+                    gefunden = true;
+                }
+            }
+
+            if (gefunden == false)
+            {
+                Console.WriteLine("Keine Einträge über " + mindestBetrag + " CHF gefunden.");
+            }
+            Console.WriteLine();
+        }
+        else
+        {
+            Console.WriteLine("Das war keine gültige Zahl.\n");
+        }
+    }
+    else if (wahl == "5")
+    {
+        Console.Write("Wonach suchst du? ");
+        string suchtext = Console.ReadLine();
+
+        if (suchtext == null || suchtext == "")
+        {
+            Console.WriteLine("Bitte gib einen Suchtext ein.\n");
+        }
+        else
+        {
+            string suchtextKlein = suchtext.ToLower();
+            int treffer = 0;
+            decimal zwischensumme = 0;
+
+            Console.WriteLine("\n--- Suchergebnisse ---");
+            for (int i = 0; i < anzahl; i++)
+            {
+                string eintragKlein = beschreibungen[i].ToLower();
+                if (eintragKlein.Contains(suchtextKlein))
+                {
+                    Console.WriteLine((i + 1) + ". " + beschreibungen[i] + " : " + beträge[i] + " CHF");
+                    treffer = treffer + 1;
+                    zwischensumme = zwischensumme + beträge[i];
+                }
+            }
+
+            if (treffer == 0)
+            {
+                Console.WriteLine("Nichts gefunden.");
+            }
+            else
+            {
+                Console.WriteLine("\nGefundene Treffer: " + treffer);
+                Console.WriteLine("Zwischensumme: " + zwischensumme + " CHF");
+            }
+            Console.WriteLine();
+        }
+    }
+    else if (wahl == "6")
+    {
+        if (anzahl == 0)
+        {
+            Console.WriteLine("Die Liste ist leer.\n");
+        }
+        else
+        {
+            int indexMax = 0;
+            int indexMin = 0;
+
+            for (int i = 1; i < anzahl; i++)
+            {
+                if (beträge[i] > beträge[indexMax])
+                {
+                    indexMax = i;
+                }
+                if (beträge[i] < beträge[indexMin])
+                {
+                    indexMin = i;
+                }
+            }
+
+            Console.WriteLine("\nHöchster Betrag: " + beträge[indexMax] + " CHF (" + beschreibungen[indexMax] + ")");
+            Console.WriteLine("Niedrigster Betrag: " + beträge[indexMin] + " CHF (" + beschreibungen[indexMin] + ")\n");
+        }
+    }
+    else if (wahl == "7")
+    {
+        if (anzahl == 0)
+        {
+            Console.WriteLine("Die Liste ist leer, nichts zum Löschen.\n");
+        }
+        else
+        {
+            for (int i = 0; i < anzahl; i++)
+            {
+                Console.WriteLine((i + 1) + ". " + beschreibungen[i] + " : " + beträge[i] + " CHF");
+            }
+
+            Console.Write("Welche Nummer willst du löschen? ");
+            string eingabe = Console.ReadLine();
+            int nummer;
+            bool istZahl = int.TryParse(eingabe, out nummer);
+
+            if (istZahl == true && nummer >= 1 && nummer <= anzahl)
+            {
+                int index = nummer - 1;
+                for (int i = index; i < anzahl - 1; i++)
+                {
+                    beschreibungen[i] = beschreibungen[i + 1];
+                    beträge[i] = beträge[i + 1];
+                }
+                anzahl = anzahl - 1;
+                Console.WriteLine("Eintrag gelöscht!\n");
+            }
+            else
+            {
+                Console.WriteLine("Ungültige Nummer.\n");
+            }
+        }
+    }
+    else if (wahl == "8")
+    {
+        if (anzahl == 0)
+        {
+            Console.WriteLine("Die Liste ist leer, kein Durchschnitt möglich.\n");
+        }
+        else
+        {
+            decimal summeAlle = 0;
+            decimal summeEinnahmen = 0;
+            decimal summeAusgaben = 0;
+            int anzahlEinnahmen = 0;
+            int anzahlAusgaben = 0;
+
+            for (int i = 0; i < anzahl; i++)
+            {
+                summeAlle = summeAlle + beträge[i];
+
+                if (beträge[i] < 0)
+                {
+                    summeAusgaben = summeAusgaben + (beträge[i] * -1);
+                    anzahlAusgaben = anzahlAusgaben + 1;
+                }
+                else
+                {
+                    summeEinnahmen = summeEinnahmen + beträge[i];
+                    anzahlEinnahmen = anzahlEinnahmen + 1;
+                }
+            }
+
+            decimal schnittAlle = Math.Round(summeAlle / anzahl, 2);
+            Console.WriteLine("\nDurchschnitt aller Einträge: " + schnittAlle + " CHF");
+
+            if (anzahlEinnahmen > 0)
+            {
+                decimal schnittEinnahmen = Math.Round(summeEinnahmen / anzahlEinnahmen, 2);
+                Console.WriteLine("Durchschnitt Einnahmen: " + schnittEinnahmen + " CHF");
+            }
+            else
+            {
+                Console.WriteLine("Durchschnitt Einnahmen: Keine Einnahmen vorhanden.");
+            }
+
+            if (anzahlAusgaben > 0)
+            {
+                decimal schnittAusgaben = Math.Round(summeAusgaben / anzahlAusgaben, 2);
+                Console.WriteLine("Durchschnitt Ausgaben: " + schnittAusgaben + " CHF");
+            }
+            else
+            {
+                Console.WriteLine("Durchschnitt Ausgaben: Keine Ausgaben vorhanden.");
+            }
+            Console.WriteLine();
+        }
+    }
+    else if (wahl == "9")
+    {
+        läuft = false;
+    }
+    else if (wahl == "10")
+    {
+        int indexMaxAusgabe = -1;
+        int gleichGross = 0;
+
+        for (int i = 0; i < anzahl; i++)
+        {
+            if (beträge[i] < 0)
+            {
+                if (indexMaxAusgabe == -1 || beträge[i] < beträge[indexMaxAusgabe])
+                {
+                    indexMaxAusgabe = i;
+                    gleichGross = 1;
+                }
+                else if (beträge[i] == beträge[indexMaxAusgabe])
+                {
+                    gleichGross = gleichGross + 1;
+                }
+            }
+        }
+
+        if (indexMaxAusgabe == -1)
+        {
+            Console.WriteLine("\nEs gibt keine Ausgaben.\n");
+        }
+        else
+        {
+            decimal betragPositiv = beträge[indexMaxAusgabe] * -1;
+            Console.WriteLine("\nGrösste einzelne Ausgabe: " + betragPositiv + " CHF (" + beschreibungen[indexMaxAusgabe] + ")");
+            if (gleichGross > 1)
+            {
+                Console.WriteLine("Hinweis: Es gibt " + gleichGross + " gleich grosse Ausgaben.");
+            }
+            Console.WriteLine();
+        }
+    }
+    else
+    {
+        Console.WriteLine("Ungültige Auswahl.\n");
+    }
+}
+```[cite: 1, 2]
+
+Passt dieser Stil eher zu dem, wie du selbst programmiert hast?
