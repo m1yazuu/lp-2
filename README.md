@@ -76,7 +76,7 @@ Ich habe eine Funktion zum Löschen einzelner Einträge und eine Durchschnittsbe
 
 Heute habe ich die Budget-Grenze dynamisch gemacht, die Zählung von Einnahmen und Ausgaben eingebaut, den Filter auf einen eigenen Mindestbetrag erweitert, die Suche nach der grössten einzelnen Ausgabe.
 
-- [ ] Ich zeige den Durchschnitt nicht nur für alle Einträge, sondern zusätzlich getrennt für Einnahmen und Ausgaben an.
+- [x] Ich zeige den Durchschnitt nicht nur für alle Einträge, sondern zusätzlich getrennt für Einnahmen und Ausgaben an.
 
 - [ ] Ich prüfe beim Hinzufügen von Einträgen, ob der Betrag nicht 0 ist (da 0 weder Einnahme noch Ausgabe ist), und gebe eine passende Meldung aus.
 
