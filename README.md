@@ -89,10 +89,10 @@ Ich habe den Durchschnitt in Option 8 getrennt für Einnahmen und Ausgaben ergä
 
 ## 4.12.26
 
--[ ] Grenzfälle testen: Ich teste fiese Eingaben, 0, Komma/Punkt sowie leere und volle Listen.
+- [ ] Grenzfälle testen: Ich teste fiese Eingaben, 0, Komma/Punkt sowie leere und volle Listen.
 
--[ ] Code aufräumen: Ich glätte Ausgaben und schreibe kurze Kommentare für unklare Stellen.
+- [x] Code aufräumen: Ich glätte Ausgaben und schreibe kurze Kommentare für unklare Stellen.
 
--[ ] Mini-Feature einbauen: Ich ergänze z. B. Sortieren oder die Budget-Auslastung in Prozent.
+- [ ] Mini-Feature einbauen: Ich ergänze z. B. Sortieren oder die Budget-Auslastung in Prozent.
 
--[ ] Menü & Ausgabe verbessern: Ich mache die Benutzerführung im Terminal noch übersichtlicher und fehlerresistenter.
+- [x] Menü & Ausgabe verbessern: Ich mache die Benutzerführung im Terminal noch übersichtlicher und fehlerresistenter.
