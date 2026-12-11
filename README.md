@@ -89,6 +89,8 @@ Ich habe den Durchschnitt in Option 8 getrennt für Einnahmen und Ausgaben ergä
 
 ## 4.12.26
 
+Ich habe heute noch ein paar Fehler abgefangen, damit Kommas und Punkte bei Zahlen sowie leere und volle Listen sauber funktionieren, und neu Option 11 eingebaut, die mir die Budget-Auslastung in Prozent anzeigt.
+
 - [x] Grenzfälle testen: Ich teste fiese Eingaben, 0, Komma/Punkt sowie leere und volle Listen.
 
 - [x] Code aufräumen: Ich glätte Ausgaben und schreibe kurze Kommentare für unklare Stellen.
@@ -99,7 +101,6 @@ Ich habe den Durchschnitt in Option 8 getrennt für Einnahmen und Ausgaben ergä
 
 ## 11.12.26
 
-Ich habe heute noch ein paar Fehler abgefangen, damit Kommas und Punkte bei Zahlen sowie leere und volle Listen sauber funktionieren, und neu Option 11 eingebaut, die mir die Budget-Auslastung in Prozent anzeigt.
 
 - [x] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag ordnen kann.
 
