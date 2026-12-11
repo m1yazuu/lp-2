@@ -101,10 +101,24 @@ Ich habe den Durchschnitt in Option 8 getrennt für Einnahmen und Ausgaben ergä
 
 Ich habe heute noch ein paar Fehler abgefangen, damit Kommas und Punkte bei Zahlen sowie leere und volle Listen sauber funktionieren, und neu Option 11 eingebaut, die mir die Budget-Auslastung in Prozent anzeigt.
 
-- [ ] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag ordnen kann.
+- [x] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag ordnen kann.
 
 - [x] Ich zeige an, wie viel Budget in CHF noch übrig ist oder wie stark das Budget überzogen wurde.
 
-- [ ] Ich füge eine Möglichkeit hinzu, Beschreibung oder Betrag eines bestehenden Eintrags zu ändern.
+- [x] Ich füge eine Möglichkeit hinzu, Beschreibung oder Betrag eines bestehenden Eintrags zu ändern.
 
 - [x]  Ich erhöhe die maximale Anzahl Einträge (z. B. von 5 auf 10), damit die Liste nicht so schnell voll ist.
+
+## 18.12.26
+
+- [ ] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag aufsteigend oder absteigend sortieren kann.
+
+- [ ] Ich füge eine Möglichkeit hinzu, die Beschreibung oder den Betrag eines bestehenden Eintrags nachträglich zu ändern.
+
+- [ ] Ich erweitere die Statistik, sodass mir der grösste, kleinste und durchschnittliche Betrag meiner Einträge angezeigt wird.
+
+- [ ] Ich baue eine automatische Warnung ein, die erscheint, sobald 90 % meines Budgets erreicht oder das Budget überschritten wurde.
+
+- [ ] Ich verbessere die Darstellung des Menüs und gestalte die Ausgaben übersichtlicher und einheitlicher.
+
+- [ ] Abschluss schreiben etc.
