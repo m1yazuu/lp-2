@@ -101,6 +101,7 @@ Ich habe heute noch ein paar Fehler abgefangen, damit Kommas und Punkte bei Zahl
 
 ## 11.12.26
 
+Heute habe ich die Budgetanzeige erweitert, sodass angezeigt wird, wie viel Budget in CHF noch übrig ist oder um wie viel es überschritten wurde. Ausserdem habe ich die maximale Anzahl der Einträge erhöht. Das Sortieren und nachträgliche Bearbeiten der Einträge werde ich beim nächsten Mal umsetzen.
 
 - [x] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag ordnen kann.
 
