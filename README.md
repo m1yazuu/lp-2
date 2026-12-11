@@ -103,8 +103,8 @@ Ich habe heute noch ein paar Fehler abgefangen, damit Kommas und Punkte bei Zahl
 
 - [ ] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag ordnen kann.
 
-- [ ] Ich zeige an, wie viel Budget in CHF noch übrig ist oder wie stark das Budget überzogen wurde.
+- [x] Ich zeige an, wie viel Budget in CHF noch übrig ist oder wie stark das Budget überzogen wurde.
 
 - [ ] Ich füge eine Möglichkeit hinzu, Beschreibung oder Betrag eines bestehenden Eintrags zu ändern.
 
-- [ ]  Ich erhöhe die maximale Anzahl Einträge (z. B. von 5 auf 10), damit die Liste nicht so schnell voll ist.
+- [x]  Ich erhöhe die maximale Anzahl Einträge (z. B. von 5 auf 10), damit die Liste nicht so schnell voll ist.
