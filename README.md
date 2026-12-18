@@ -113,14 +113,26 @@ Heute habe ich die Budgetanzeige erweitert, sodass angezeigt wird, wie viel Budg
 
 ## 18.12.26
 
-- [ ] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag aufsteigend oder absteigend sortieren kann.
+Heute habe ich mein SmartBudget fertig gemacht. Sortieren und Bearbeiten hatte ich schon eingebaut, darum habe ich mich zuerst um die Statistik gekümmert. Ich habe die Optionen für den höchsten und niedrigsten Betrag und für den Durchschnitt zu einer Option zusammengelegt. Danach habe ich die Budget-Warnung eingebaut. Sie wird jetzt oben im Menü jedes Mal neu geprüft und meldet sich ab 90 % und wenn das Budget überschritten ist. Zum Schluss habe ich das Menü in Gruppen eingeteilt und alle Ausgaben einheitlich gemacht, zum Beispiel immer zwei Nachkommastellen und die gleichen Wörter für Fehler und Hinweise.
 
-- [ ] Ich füge eine Möglichkeit hinzu, die Beschreibung oder den Betrag eines bestehenden Eintrags nachträglich zu ändern.
+- [x] Ich baue eine Option ein, mit der ich meine Einträge nach Betrag aufsteigend oder absteigend sortieren kann.
 
-- [ ] Ich erweitere die Statistik, sodass mir der grösste, kleinste und durchschnittliche Betrag meiner Einträge angezeigt wird.
+- [x] Ich füge eine Möglichkeit hinzu, die Beschreibung oder den Betrag eines bestehenden Eintrags nachträglich zu ändern.
 
-- [ ] Ich baue eine automatische Warnung ein, die erscheint, sobald 90 % meines Budgets erreicht oder das Budget überschritten wurde.
+- [x] Ich erweitere die Statistik, sodass mir der grösste, kleinste und durchschnittliche Betrag meiner Einträge angezeigt wird.
 
-- [ ] Ich verbessere die Darstellung des Menüs und gestalte die Ausgaben übersichtlicher und einheitlicher.
+- [x] Ich baue eine automatische Warnung ein, die erscheint, sobald 90 % meines Budgets erreicht oder das Budget überschritten wurde.
 
-- [ ] Abschluss schreiben etc.
+- [x] Ich verbessere die Darstellung des Menüs und gestalte die Ausgaben übersichtlicher und einheitlicher.
+
+- [x] Abschluss schreiben etc.
+
+## Abschluss
+
+Ich bin zufrieden mit meinem Projekt. Am Anfang konnte SmartBudget nur ein paar Einträge speichern und eine Summe anzeigen, jetzt ist es ein richtiger kleiner Budget-Manager. Am meisten gelernt habe ich bei den Arrays, weil Beschreibung und Betrag immer am gleichen Platz bleiben müssen, zum Beispiel beim Löschen und Sortieren. Auch das Abfangen von falschen Eingaben mit TryParse hat mir viel gebracht. Wenn ich weitermachen würde, würde ich die Einträge in einer Datei speichern, damit sie nach dem Beenden nicht verloren gehen.
+
+## Zusammenfassung
+
+SmartBudget ist ein einfacher Budget-Manager, den ich im Modul M319 in C# geschrieben habe. Beim Start gebe ich meine Budget-Grenze ein, danach komme ich in ein Menü, das so lange läuft, bis ich 0 drücke. Die Einträge speichere ich in zwei Arrays mit Platz für 10 Einträge: eins für die Beschreibungen und eins für die Beträge. Ausgaben sind negativ, Einnahmen positiv.
+
+Ich kann Einträge hinzufügen, bearbeiten, löschen (mit Sicherheitsfrage) und die ganze Liste zurücksetzen. Ich kann nach Betrag sortieren, ab einem Mindestbetrag filtern und nach Text suchen. Bei den Auswertungen sehe ich Einnahmen, Ausgaben und die Gesamtsumme, eine Statistik mit dem grössten, kleinsten und durchschnittlichen Betrag, die grösste Ausgabe und die Budget-Auslastung mit Restbudget. Die Budget-Grenze kann ich jederzeit ändern, und ab 90 % werde ich gewarnt. Alle Zahleneingaben prüfe ich mit TryParse, Komma und Punkt gehen beide, deshalb stürzt das Programm bei falschen Eingaben nicht ab.
